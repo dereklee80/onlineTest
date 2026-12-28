@@ -30,8 +30,8 @@ app.listen(port, () => {
 // Example Route: Get all cards
 app.get('/allcards', async (req, res) => {
     try {
-        const result = await dbConfig.query('SELECT * FROM defaultdb.cards');
-        res.json(result.rows);
+        const result = await dbConfig.query('SELECT * FROM cards');
+        res.status(200).json(result.rows);
     } catch (err) {
         console.error(err);
         res.status(500).json({ message: 'Server error for allcards' });
