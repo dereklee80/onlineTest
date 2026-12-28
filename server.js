@@ -14,6 +14,9 @@ const dbConfig = new Pool({
     waitForConnections: true,
     connectionLimit: 100,
     queueLimit: 0,
+    ssl: {
+    rejectUnauthorized: false 
+  }
 });
 
 //intialize Express app
@@ -29,11 +32,11 @@ app.listen(port, () => {
 // Example Route: Get all cards
 app.get('/allcards', async (req, res) => {
     try {
-        const {rows} = await dbConfig.query('SELECT * FROM defaultdb.cards');
+        const {rows} = await dbConfig.query('SELECT * FROM cards');
         res.json(rows);
     } catch (err) {
         console.error(err);
-        res.status(500).json({ message: 'Server error for allcards '+err });
+        res.status(500).json({ message: 'Server error for allcards 7 ' });
     }
 });
 
