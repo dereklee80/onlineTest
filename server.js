@@ -1,12 +1,11 @@
 // include the required packages
 const express = require('express');
-import pg from 'pg';
-const {Pool} = pg;
+const pg = require('pg');
 require('dotenv').config();
 const port = 3000;
 
 //database config info
-const dbConfig = new Pool({
+const dbConfig = {
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
@@ -15,7 +14,7 @@ const dbConfig = new Pool({
     waitForConnections: true,
     connectionLimit: 100,
     queueLimit: 0,
-});
+};
 
 //intialize Express app
 const app = express();
@@ -30,7 +29,8 @@ app.listen(port, () => {
 // Example Route: Get all cards
 app.get('/allcards', async (req, res) => {
     try {
-        const result = await dbConfig.query('SELECT * FROM cards');
+        let connection = await pg.Client(dbConfig);
+        const result = await connection.query('SELECT * FROM cards');
         res.status(200).json(result.rows);
     } catch (err) {
         console.error(err);
