@@ -29,7 +29,7 @@ app.listen(port, () => {
 // Example Route: Get all cards
 app.get('/allcards', async (req, res) => {
     try {
-        const {rows} = await dbConfig.query('SELECT * FROM cards');
+        const {rows} = await dbConfig.query('SELECT * FROM public.cards');
         res.json(rows);
     } catch (err) {
         console.error(err);
