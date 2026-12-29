@@ -44,7 +44,7 @@ app.get('/allcards', async (req, res) => {
 app.post('/addcard', async (req, res) => {
     const { card_name, card_pic } = req.body;
     try {
-        await dbConfig.query('INSERT INTO cards (card_name, card_pic) VALUES (?, ?)', [card_name, card_pic]);
+        await dbConfig.query('INSERT INTO cards (card_name, card_pic) VALUES ($1, $2)', [card_name, card_pic]);
         res.status(201).json({ message: 'Card '+card_name+' added successfully' });
     } catch (err) {
         console.error(err);
