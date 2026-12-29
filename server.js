@@ -2,6 +2,7 @@
 const express = require('express');
 const {Pool} = require('pg');
 require('dotenv').config();
+const port = 3000;
 
 //database config info
 const dbConfig = new Pool({
@@ -12,7 +13,7 @@ const dbConfig = new Pool({
     port: process.env.DB_PORT,
     waitForConnections: true,
     connectionLimit: 100,
-    queueLimit: 0
+    queueLimit: 0,
 });
 
 //intialize Express app
