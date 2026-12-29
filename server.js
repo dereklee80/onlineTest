@@ -2,7 +2,6 @@
 const express = require('express');
 const {Pool} = require('pg');
 require('dotenv').config();
-const port = 3000;
 
 //database config info
 const dbConfig = new Pool({
@@ -13,10 +12,7 @@ const dbConfig = new Pool({
     port: process.env.DB_PORT,
     waitForConnections: true,
     connectionLimit: 100,
-    queueLimit: 0,
-    ssl: {
-    rejectUnauthorized: false 
-  }
+    queueLimit: 0
 });
 
 //intialize Express app
@@ -36,7 +32,7 @@ app.get('/allcards', async (req, res) => {
         res.json(rows);
     } catch (err) {
         console.error(err);
-        res.status(500).json({ message: 'Server error for allcards 7 ' });
+        res.status(500).json({ message: 'Server error for allcards' });
     }
 });
 
