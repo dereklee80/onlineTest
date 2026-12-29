@@ -14,6 +14,9 @@ const dbConfig = new Pool({
     waitForConnections: true,
     connectionLimit: 100,
     queueLimit: 0,
+    ssl: {
+        rejectUnauthorized: false 
+    }
 });
 
 //intialize Express app
@@ -33,7 +36,7 @@ app.get('/allcards', async (req, res) => {
         res.json(rows);
     } catch (err) {
         console.error(err);
-        res.status(500).json({ message: 'Server error for allcards' });
+        res.status(500).json({ message: 'Server error for allcards ' });
     }
 });
 
